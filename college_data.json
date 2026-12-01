@@ -1,0 +1,708 @@
+{
+  "college_name": "Dr.N.G.P. Institute of Technology (An Autonomous Institution)",
+  "department": "Department of Information Technology",
+  "academic_year": "2026 - 2027 (EVEN SEMESTER)",
+  "working_days": 6,
+  "classes": [
+    {
+      "id": "I-IT-A",
+      "name": "I Year B.Tech IT - Section A (Sem II)",
+      "advisor": "Mr. M. Kumaresan"
+    },
+    {
+      "id": "I-IT-B",
+      "name": "I Year B.Tech IT - Section B (Sem II)",
+      "advisor": "Ms. S. Suganya"
+    },
+    {
+      "id": "II-IT-A",
+      "name": "II Year B.Tech IT - Section A (Sem IV)",
+      "advisor": "Ms. M. Kavitha"
+    },
+    {
+      "id": "II-IT-B",
+      "name": "II Year B.Tech IT - Section B (Sem IV)",
+      "advisor": "Dr. N. S. Kavitha"
+    },
+    {
+      "id": "III-IT-A",
+      "name": "III Year B.Tech IT - Section A (Sem VI)",
+      "advisor": "Mrs. R. K. Shanmugha Priya"
+    },
+    {
+      "id": "III-IT-B",
+      "name": "III Year B.Tech IT - Section B (Sem VI)",
+      "advisor": "Dr. K. Kavitha"
+    }
+  ],
+  "faculty": [
+    {
+      "id": "F01",
+      "name": "Ms. S. Mohanapriya",
+      "short": "SM"
+    },
+    {
+      "id": "F02",
+      "name": "Dr. R. Dhivya",
+      "short": "RD"
+    },
+    {
+      "id": "F03",
+      "name": "Mr. Dinesh Kumar (AP(SS)/Maths)",
+      "short": "DK"
+    },
+    {
+      "id": "F04",
+      "name": "Dr. R. Sudha",
+      "short": "RS"
+    },
+    {
+      "id": "F05",
+      "name": "Ms. M. Kavitha",
+      "short": "MK"
+    },
+    {
+      "id": "F06",
+      "name": "Dr. N. S. Kavitha",
+      "short": "NSK"
+    },
+    {
+      "id": "F07",
+      "name": "Dr. K. Kavitha",
+      "short": "KK"
+    },
+    {
+      "id": "F08",
+      "name": "Dr. T. Rajkumar",
+      "short": "TR"
+    },
+    {
+      "id": "F09",
+      "name": "Ms. R. Ramya",
+      "short": "RR"
+    },
+    {
+      "id": "F10",
+      "name": "Dr. A. Kavitha",
+      "short": "AK"
+    },
+    {
+      "id": "F11",
+      "name": "Mr. R. Karthikeyan (AP(SS)/MECH)",
+      "short": "RK"
+    },
+    {
+      "id": "F12",
+      "name": "Mr. S. Rajkumar (AP(SS)/MECH)",
+      "short": "SR"
+    },
+    {
+      "id": "F13",
+      "name": "Ms. R. Sri Roshini (AP/BME)",
+      "short": "RSR"
+    },
+    {
+      "id": "F14",
+      "name": "Ms. Indhu",
+      "short": "IND"
+    },
+    {
+      "id": "F15",
+      "name": "Mr. Sujanth",
+      "short": "SUJ"
+    },
+    {
+      "id": "F16",
+      "name": "Mrs. R. K. Shanmugha Priya",
+      "short": "RKSP"
+    },
+    {
+      "id": "F17",
+      "name": "Dr. P. Poovizhi",
+      "short": "PP"
+    },
+    {
+      "id": "F18",
+      "name": "Mr. T. Vijayakumar",
+      "short": "TV"
+    },
+    {
+      "id": "F19",
+      "name": "Mr. P. Rajasekaran",
+      "short": "PR"
+    },
+    {
+      "id": "F20",
+      "name": "Dr. M. Krishnamoorthi",
+      "short": "MKM"
+    },
+    {
+      "id": "F21",
+      "name": "Ms. R. Rathiya",
+      "short": "RRA"
+    },
+    {
+      "id": "F22",
+      "name": "Dr. B. Sharmila",
+      "short": "BS"
+    },
+    {
+      "id": "F23",
+      "name": "Mr. M. Kumaresan",
+      "short": "MKU"
+    },
+    {
+      "id": "F24",
+      "name": "Ms. Lavanya",
+      "short": "LAV"
+    },
+    {
+      "id": "F25",
+      "name": "Ms. N. Celin",
+      "short": "NC"
+    },
+    {
+      "id": "F26",
+      "name": "Ms. Sowmiya N",
+      "short": "SN"
+    },
+    {
+      "id": "F27",
+      "name": "Ms. S. Suganya",
+      "short": "SS"
+    }
+  ],
+  "labs": [
+    {
+      "id": "LAB1",
+      "name": "IT Lab 1 - Data Structures & Java Lab"
+    },
+    {
+      "id": "LAB2",
+      "name": "IT Lab 2 - DBMS & Web Essentials Lab"
+    },
+    {
+      "id": "LAB3",
+      "name": "IT Lab 3 - Cloud, FOSS & Full Stack Lab"
+    },
+    {
+      "id": "LAB4",
+      "name": "IT Lab 4 - IoT & Project Lab"
+    }
+  ],
+  "subjects": [
+    {
+      "class_id": "I-IT-A",
+      "code": "26UITC01",
+      "name": "Digital System and Computer Organization",
+      "type": "Theory",
+      "hours": 4,
+      "faculty_id": "F23",
+      "lab_id": ""
+    },
+    {
+      "class_id": "I-IT-A",
+      "code": "26UITC02",
+      "name": "Object Oriented Programming Using Java",
+      "type": "Theory",
+      "hours": 4,
+      "faculty_id": "F01",
+      "lab_id": ""
+    },
+    {
+      "class_id": "I-IT-A",
+      "code": "26UIT201",
+      "name": "Web Essentials (Theory)",
+      "type": "Theory",
+      "hours": 3,
+      "faculty_id": "F26",
+      "lab_id": ""
+    },
+    {
+      "class_id": "I-IT-A",
+      "code": "26UICC01",
+      "name": "Design Thinking",
+      "type": "Theory",
+      "hours": 3,
+      "faculty_id": "F25",
+      "lab_id": ""
+    },
+    {
+      "class_id": "I-IT-A",
+      "code": "26UITC03",
+      "name": "Object Oriented Programming Using Java Lab",
+      "type": "Lab",
+      "hours": 3,
+      "faculty_id": "F01",
+      "lab_id": "LAB1"
+    },
+    {
+      "class_id": "I-IT-A",
+      "code": "26UIT201L",
+      "name": "Web Essentials Laboratory",
+      "type": "Lab",
+      "hours": 3,
+      "faculty_id": "F26",
+      "lab_id": "LAB2"
+    },
+    {
+      "class_id": "I-IT-B",
+      "code": "26UITC01",
+      "name": "Digital System and Computer Organization",
+      "type": "Theory",
+      "hours": 4,
+      "faculty_id": "F27",
+      "lab_id": ""
+    },
+    {
+      "class_id": "I-IT-B",
+      "code": "26UITC02",
+      "name": "Object Oriented Programming Using Java",
+      "type": "Theory",
+      "hours": 4,
+      "faculty_id": "F24",
+      "lab_id": ""
+    },
+    {
+      "class_id": "I-IT-B",
+      "code": "26UIT201",
+      "name": "Web Essentials (Theory)",
+      "type": "Theory",
+      "hours": 3,
+      "faculty_id": "F18",
+      "lab_id": ""
+    },
+    {
+      "class_id": "I-IT-B",
+      "code": "26UICC01",
+      "name": "Design Thinking",
+      "type": "Theory",
+      "hours": 3,
+      "faculty_id": "F27",
+      "lab_id": ""
+    },
+    {
+      "class_id": "I-IT-B",
+      "code": "26UITC03",
+      "name": "Object Oriented Programming Using Java Lab",
+      "type": "Lab",
+      "hours": 3,
+      "faculty_id": "F24",
+      "lab_id": "LAB1"
+    },
+    {
+      "class_id": "I-IT-B",
+      "code": "26UIT201L",
+      "name": "Web Essentials Laboratory",
+      "type": "Lab",
+      "hours": 3,
+      "faculty_id": "F27",
+      "lab_id": "LAB2"
+    },
+    {
+      "class_id": "II-IT-A",
+      "code": "22UMA402",
+      "name": "Probability and Statistics",
+      "type": "Theory",
+      "hours": 3,
+      "faculty_id": "F03",
+      "lab_id": ""
+    },
+    {
+      "class_id": "II-IT-A",
+      "code": "22UIT401",
+      "name": "Data Structures and Algorithms - II",
+      "type": "Theory",
+      "hours": 3,
+      "faculty_id": "F21",
+      "lab_id": ""
+    },
+    {
+      "class_id": "II-IT-A",
+      "code": "22UCS402",
+      "name": "Database Management Systems",
+      "type": "Theory",
+      "hours": 3,
+      "faculty_id": "F10",
+      "lab_id": ""
+    },
+    {
+      "class_id": "II-IT-A",
+      "code": "22UCB402",
+      "name": "Principles of Operating Systems",
+      "type": "Theory",
+      "hours": 3,
+      "faculty_id": "F07",
+      "lab_id": ""
+    },
+    {
+      "class_id": "II-IT-A",
+      "code": "22UIT402",
+      "name": "Agile Methodologies and UML (Theory)",
+      "type": "Theory",
+      "hours": 3,
+      "faculty_id": "F05",
+      "lab_id": ""
+    },
+    {
+      "class_id": "II-IT-A",
+      "code": "22UME4OE",
+      "name": "Open Elective - II (MECH)",
+      "type": "Theory",
+      "hours": 3,
+      "faculty_id": "F11",
+      "lab_id": ""
+    },
+    {
+      "class_id": "II-IT-A",
+      "code": "22UOC402",
+      "name": "Biology for Engineers (One Credit)",
+      "type": "Activity",
+      "hours": 1,
+      "faculty_id": "F13",
+      "lab_id": ""
+    },
+    {
+      "class_id": "II-IT-A",
+      "code": "22UGE401",
+      "name": "Integrated Aptitude Skills - I",
+      "type": "Activity",
+      "hours": 3,
+      "faculty_id": "F14",
+      "lab_id": ""
+    },
+    {
+      "class_id": "II-IT-A",
+      "code": "22UIT403",
+      "name": "Data Structures and Algorithms - II Lab",
+      "type": "Lab",
+      "hours": 3,
+      "faculty_id": "F21",
+      "lab_id": "LAB1"
+    },
+    {
+      "class_id": "II-IT-A",
+      "code": "22UCS406",
+      "name": "Database Management Systems Lab",
+      "type": "Lab",
+      "hours": 3,
+      "faculty_id": "F10",
+      "lab_id": "LAB2"
+    },
+    {
+      "class_id": "II-IT-A",
+      "code": "22UIT402L",
+      "name": "Agile Methodologies and UML Lab",
+      "type": "Lab",
+      "hours": 2,
+      "faculty_id": "F05",
+      "lab_id": "LAB3"
+    },
+    {
+      "class_id": "II-IT-A",
+      "code": "22UIT404",
+      "name": "Mini Project - I",
+      "type": "Lab",
+      "hours": 2,
+      "faculty_id": "F01",
+      "lab_id": "LAB4"
+    },
+    {
+      "class_id": "II-IT-B",
+      "code": "22UMA402",
+      "name": "Probability and Statistics",
+      "type": "Theory",
+      "hours": 3,
+      "faculty_id": "F04",
+      "lab_id": ""
+    },
+    {
+      "class_id": "II-IT-B",
+      "code": "22UIT401",
+      "name": "Data Structures and Algorithms - II",
+      "type": "Theory",
+      "hours": 3,
+      "faculty_id": "F02",
+      "lab_id": ""
+    },
+    {
+      "class_id": "II-IT-B",
+      "code": "22UCS402",
+      "name": "Database Management Systems",
+      "type": "Theory",
+      "hours": 3,
+      "faculty_id": "F09",
+      "lab_id": ""
+    },
+    {
+      "class_id": "II-IT-B",
+      "code": "22UCB402",
+      "name": "Principles of Operating Systems",
+      "type": "Theory",
+      "hours": 3,
+      "faculty_id": "F08",
+      "lab_id": ""
+    },
+    {
+      "class_id": "II-IT-B",
+      "code": "22UIT402",
+      "name": "Agile Methodologies and UML (Theory)",
+      "type": "Theory",
+      "hours": 3,
+      "faculty_id": "F06",
+      "lab_id": ""
+    },
+    {
+      "class_id": "II-IT-B",
+      "code": "22UME4OE",
+      "name": "Open Elective - II (MECH)",
+      "type": "Theory",
+      "hours": 3,
+      "faculty_id": "F12",
+      "lab_id": ""
+    },
+    {
+      "class_id": "II-IT-B",
+      "code": "22UOC402",
+      "name": "Biology for Engineers (One Credit)",
+      "type": "Activity",
+      "hours": 1,
+      "faculty_id": "F13",
+      "lab_id": ""
+    },
+    {
+      "class_id": "II-IT-B",
+      "code": "22UGE401",
+      "name": "Integrated Aptitude Skills - I",
+      "type": "Activity",
+      "hours": 3,
+      "faculty_id": "F15",
+      "lab_id": ""
+    },
+    {
+      "class_id": "II-IT-B",
+      "code": "22UIT403",
+      "name": "Data Structures and Algorithms - II Lab",
+      "type": "Lab",
+      "hours": 3,
+      "faculty_id": "F02",
+      "lab_id": "LAB1"
+    },
+    {
+      "class_id": "II-IT-B",
+      "code": "22UCS406",
+      "name": "Database Management Systems Lab",
+      "type": "Lab",
+      "hours": 3,
+      "faculty_id": "F09",
+      "lab_id": "LAB2"
+    },
+    {
+      "class_id": "II-IT-B",
+      "code": "22UIT402L",
+      "name": "Agile Methodologies and UML Lab",
+      "type": "Lab",
+      "hours": 2,
+      "faculty_id": "F06",
+      "lab_id": "LAB3"
+    },
+    {
+      "class_id": "II-IT-B",
+      "code": "22UIT404",
+      "name": "Mini Project - I",
+      "type": "Lab",
+      "hours": 2,
+      "faculty_id": "F02",
+      "lab_id": "LAB4"
+    },
+    {
+      "class_id": "III-IT-A",
+      "code": "22UIT601",
+      "name": "Full Stack Web Development",
+      "type": "Theory",
+      "hours": 3,
+      "faculty_id": "F16",
+      "lab_id": ""
+    },
+    {
+      "class_id": "III-IT-A",
+      "code": "22UIT602",
+      "name": "Cloud Computing and Virtualization",
+      "type": "Theory",
+      "hours": 3,
+      "faculty_id": "F08",
+      "lab_id": ""
+    },
+    {
+      "class_id": "III-IT-A",
+      "code": "22UIT603",
+      "name": "Information Security",
+      "type": "Theory",
+      "hours": 3,
+      "faculty_id": "F18",
+      "lab_id": ""
+    },
+    {
+      "class_id": "III-IT-A",
+      "code": "22UIT604",
+      "name": "Machine Learning",
+      "type": "Theory",
+      "hours": 3,
+      "faculty_id": "F19",
+      "lab_id": ""
+    },
+    {
+      "class_id": "III-IT-A",
+      "code": "22UIT910",
+      "name": "Wireless and Mobile Communication (PE-II)",
+      "type": "Theory",
+      "hours": 3,
+      "faculty_id": "F17",
+      "lab_id": ""
+    },
+    {
+      "class_id": "III-IT-A",
+      "code": "22UIT605",
+      "name": "IoT Technologies (Theory)",
+      "type": "Theory",
+      "hours": 3,
+      "faculty_id": "F25",
+      "lab_id": ""
+    },
+    {
+      "class_id": "III-IT-A",
+      "code": "22UIT606",
+      "name": "Full Stack Web Development Lab",
+      "type": "Lab",
+      "hours": 3,
+      "faculty_id": "F16",
+      "lab_id": "LAB2"
+    },
+    {
+      "class_id": "III-IT-A",
+      "code": "22UIT607",
+      "name": "FOSS and Cloud Computing Lab",
+      "type": "Lab",
+      "hours": 3,
+      "faculty_id": "F08",
+      "lab_id": "LAB3"
+    },
+    {
+      "class_id": "III-IT-A",
+      "code": "22UIT605L",
+      "name": "IoT Technologies Lab",
+      "type": "Lab",
+      "hours": 2,
+      "faculty_id": "F25",
+      "lab_id": "LAB4"
+    },
+    {
+      "class_id": "III-IT-A",
+      "code": "22UIT608",
+      "name": "Mini Project - II",
+      "type": "Lab",
+      "hours": 2,
+      "faculty_id": "F26",
+      "lab_id": "LAB4"
+    },
+    {
+      "class_id": "III-IT-B",
+      "code": "22UIT601",
+      "name": "Full Stack Web Development",
+      "type": "Theory",
+      "hours": 3,
+      "faculty_id": "F07",
+      "lab_id": ""
+    },
+    {
+      "class_id": "III-IT-B",
+      "code": "22UIT602",
+      "name": "Cloud Computing and Virtualization",
+      "type": "Theory",
+      "hours": 3,
+      "faculty_id": "F17",
+      "lab_id": ""
+    },
+    {
+      "class_id": "III-IT-B",
+      "code": "22UIT603",
+      "name": "Information Security",
+      "type": "Theory",
+      "hours": 3,
+      "faculty_id": "F09",
+      "lab_id": ""
+    },
+    {
+      "class_id": "III-IT-B",
+      "code": "22UIT604",
+      "name": "Machine Learning",
+      "type": "Theory",
+      "hours": 3,
+      "faculty_id": "F20",
+      "lab_id": ""
+    },
+    {
+      "class_id": "III-IT-B",
+      "code": "22UIT910",
+      "name": "Wireless and Mobile Communication (PE-II)",
+      "type": "Theory",
+      "hours": 3,
+      "faculty_id": "F10",
+      "lab_id": ""
+    },
+    {
+      "class_id": "III-IT-B",
+      "code": "22UIT907",
+      "name": "Human Computer Interface (PE)",
+      "type": "Theory",
+      "hours": 3,
+      "faculty_id": "F19",
+      "lab_id": ""
+    },
+    {
+      "class_id": "III-IT-B",
+      "code": "22UIT605",
+      "name": "IoT Technologies (Theory)",
+      "type": "Theory",
+      "hours": 3,
+      "faculty_id": "F22",
+      "lab_id": ""
+    },
+    {
+      "class_id": "III-IT-B",
+      "code": "22UIT606",
+      "name": "Full Stack Web Development Lab",
+      "type": "Lab",
+      "hours": 3,
+      "faculty_id": "F07",
+      "lab_id": "LAB2"
+    },
+    {
+      "class_id": "III-IT-B",
+      "code": "22UIT607",
+      "name": "FOSS and Cloud Computing Lab",
+      "type": "Lab",
+      "hours": 3,
+      "faculty_id": "F17",
+      "lab_id": "LAB3"
+    },
+    {
+      "class_id": "III-IT-B",
+      "code": "22UIT605L",
+      "name": "IoT Technologies Lab",
+      "type": "Lab",
+      "hours": 2,
+      "faculty_id": "F22",
+      "lab_id": "LAB4"
+    },
+    {
+      "class_id": "III-IT-B",
+      "code": "22UIT608",
+      "name": "Mini Project - II",
+      "type": "Lab",
+      "hours": 2,
+      "faculty_id": "F22",
+      "lab_id": "LAB4"
+    }
+  ]
+}

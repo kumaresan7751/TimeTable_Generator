@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TN Engineering College - Automated Timetable Generator</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+  <header class="topbar no-print">
+    <div class="brand">
+      <div class="badge">ANNA UNIV PATTERN</div>
+      <div>
+        <h1>TN Engineering College Timetable System</h1>
+        <p>Conflict-Free Automated Academic Scheduler (Theory, 3-Hr Labs, Naan Mudhalvan & Placement)</p>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="btn btn-primary" onclick="regenerateSchedule()">↻ Re-Generate</button>
+      <a class="btn btn-success" href="/export/excel">⬇ Export Excel (.xlsx)</a>
+      <button class="btn btn-dark" onclick="window.print()">🖨 Print / Save PDF</button>
+    </div>
+  </header>
+
+  <nav class="tabs no-print">
+    <button class="tab-btn active" onclick="switchTab('class-view', this)">Class Timetables</button>
+    <button class="tab-btn" onclick="switchTab('faculty-view', this)">Faculty Timetables</button>
+    <button class="tab-btn" onclick="switchTab('manage-view', this)">Manage Subjects, Faculty & Labs</button>
+  </nav>
+
+  {% if warnings %}
+  <div class="alert-box no-print">
+    <strong>Constraint Notices ({{ warnings|length }}):</strong>
+    <ul>
+      {% for w in warnings %}
+      <li>{{ w }}</li>
+      {% endfor %}
+    </ul>
+  </div>
+  {% endif %}
+
+  <!-- TAB 1: CLASS TIMETABLES -->
+  <main id="class-view" class="tab-content active">
+    <div class="filter-bar no-print">
+      <label for="classSelect"><strong>Select Year / Section:</strong></label>
+      <select id="classSelect" onchange="filterClassCard()">
+        <option value="ALL">Show All Classes</option>
+        {% for cls in data.classes %}
+        <option value="{{ cls.id }}">{{ cls.name }}</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    {% for cls in data.classes %}
+    <section class="tt-card" data-class-id="{{ cls.id }}">
+      <div class="tt-header">
+        <h2>{{ data.college_name }}</h2>
+        <h3>{{ data.department }} — {{ data.academic_year }}</h3>
+        <div class="meta-row">
+          <span><strong>Class:</strong> {{ cls.name }}</span>
+          <span><strong>Class Advisor:</strong> {{ cls.advisor }}</span>
+          <span><strong>Regulation:</strong> R2021 / R2025</span>
+        </div>
+      </div>
+
+      <div class="table-responsive">
+        <table class="tt-table">
+          <thead>
+            <tr>
+              <th>Day</th>
+              <th>P1<br><small>08:45 - 09:35</small></th>
+              <th>P2<br><small>09:35 - 10:25</small></th>
+              <th class="break-col">Break<br><small>10:25 - 10:45</small></th>
+              <th>P3<br><small>10:45 - 11:35</small></th>
+              <th>P4<br><small>11:35 - 12:25</small></th>
+              <th class="break-col">Lunch<br><small>12:25 - 01:15</small></th>
+              <th>P5<br><small>01:15 - 02:05</small></th>
+              <th>P6<br><small>02:05 - 02:55</small></th>
+              <th>P7<br><small>02:55 - 03:45</small></th>
+            </tr>
+          </thead>
+          <tbody>
+            {% set c_grid = grid[cls.id] %}
+            {% for d_idx in range(days|length) %}
+            <tr>
+              <td class="day-cell">{{ days[d_idx] }}</td>
+
+              <!-- P1, P2 -->
+              {% for p_idx in [0, 1] %}
+                {% set slot = c_grid[d_idx][p_idx] %}
+                <td class="slot-{{ slot.type|lower }}">
+                  <div class="code">{{ slot.code }}</div>
+                  <div class="sub-name">{{ slot.name }}</div>
+                  <div class="fac-tag">{{ slot.faculty_short }}</div>
+                </td>
+              {% endfor %}
+
+              {% if d_idx == 0 %}
+              <td class="break-cell" rowspan="{{ days|length }}">T<br>E<br>A<br><br>B<br>R<br>E<br>A<br>K</td>
+              {% endif %}
+
+              <!-- P3, P4 -->
+              {% for p_idx in [2, 3] %}
+                {% set slot = c_grid[d_idx][p_idx] %}
+                <td class="slot-{{ slot.type|lower }}">
+                  <div class="code">{{ slot.code }}</div>
+                  <div class="sub-name">{{ slot.name }}</div>
+                  <div class="fac-tag">{{ slot.faculty_short }}</div>
+                </td>
+              {% endfor %}
+
+              {% if d_idx == 0 %}
+              <td class="break-cell" rowspan="{{ days|length }}">L<br>U<br>N<br>C<br>H<br><br>B<br>R<br>E<br>A<br>K</td>
+              {% endif %}
+
+              <!-- P5, P6, P7 -->
+              {% for p_idx in [4, 5, 6] %}
+                {% set slot = c_grid[d_idx][p_idx] %}
+                <td class="slot-{{ slot.type|lower }}">
+                  <div class="code">{{ slot.code }}</div>
+                  <div class="sub-name">{{ slot.name }}</div>
+                  <div class="fac-tag">{{ slot.faculty_short }}</div>
+                </td>
+              {% endfor %}
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Subject & Faculty Allocation Footer -->
+      <table class="legend-table">
+        <thead>
+          <tr>
+            <th>Subject Code</th>
+            <th>Course Title (Anna University Curriculum)</th>
+            <th>Category</th>
+            <th>Faculty In-Charge</th>
+            <th>Lab Venue</th>
+            <th>Periods/Wk</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for sub in data.subjects if sub.class_id == cls.id %}
+          <tr>
+            <td><strong>{{ sub.code }}</strong></td>
+            <td>{{ sub.name }}</td>
+            <td><span class="pill pill-{{ sub.type|lower }}">{{ sub.type }}</span></td>
+            <td>
+              {% for f in data.faculty if f.id == sub.faculty_id %}{{ f.name }} ({{ f.short }}){% endfor %}
+            </td>
+            <td>
+              {% if sub.lab_id %}
+                {% for l in data.labs if l.id == sub.lab_id %}{{ l.name }}{% endfor %}
+              {% else %}-{% endif %}
+            </td>
+            <td>{{ sub.hours }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+
+      <div class="sign-row">
+        <div>Time Table Coordinator</div>
+        <div>Head of the Department (HOD)</div>
+        <div>Principal</div>
+      </div>
+    </section>
+    {% endfor %}
+  </main>
+
+  <!-- TAB 2: FACULTY TIMETABLES -->
+  <main id="faculty-view" class="tab-content">
+    {% for f in data.faculty %}
+    {% set fdata = faculty_tt[f.id] %}
+    <section class="tt-card">
+      <div class="tt-header">
+        <h3>Faculty Individual Workload Timetable — {{ f.name }} ({{ f.short }})</h3>
+      </div>
+      <div class="table-responsive">
+        <table class="tt-table">
+          <thead>
+            <tr>
+              <th>Day</th>
+              {% for t in timings %}
+              <th>P{{ t.period }}<br><small>{{ t.time }}</small></th>
+              {% endfor %}
+            </tr>
+          </thead>
+          <tbody>
+            {% for d_idx in range(days|length) %}
+            <tr>
+              <td class="day-cell">{{ days[d_idx] }}</td>
+              {% for p_idx in range(7) %}
+                {% set fslot = fdata.grid[d_idx][p_idx] %}
+                {% if fslot %}
+                <td class="slot-{{ fslot.type|lower }}">
+                  <div class="code">{{ fslot.class_id }}</div>
+                  <div class="sub-name">{{ fslot.code }} - {{ fslot.name }}</div>
+                </td>
+                {% else %}
+                <td class="slot-free">-</td>
+                {% endif %}
+              {% endfor %}
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+    {% endfor %}
+  </main>
+
+  <!-- TAB 3: MANAGE DATA -->
+  <main id="manage-view" class="tab-content">
+    <div class="tt-card">
+      <div class="manage-header">
+        <h2>College & Department Configuration</h2>
+        <div>
+          <button class="btn btn-danger" onclick="resetDefaultData()">Reset Sample Anna Univ Data</button>
+          <button class="btn btn-primary" onclick="saveAndGenerate()">Save & Generate Timetable</button>
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <div>
+          <label>College Name</label>
+          <input type="text" id="collegeName" value="{{ data.college_name }}" />
+        </div>
+        <div>
+          <label>Department</label>
+          <input type="text" id="deptName" value="{{ data.department }}" />
+        </div>
+        <div>
+          <label>Academic Year / Semester</label>
+          <input type="text" id="acadYear" value="{{ data.academic_year }}" />
+        </div>
+        <div>
+          <label>Working Days per Week</label>
+          <select id="workingDays">
+            <option value="6" {% if data.working_days == 6 %}selected{% endif %}>6 Days (Mon - Sat)</option>
+            <option value="5" {% if data.working_days == 5 %}selected{% endif %}>5 Days (Mon - Fri)</option>
+          </select>
+        </div>
+      </div>
+
+      <hr />
+      <h3>1. Classes / Sections</h3>
+      <div id="classesList" class="chip-container"></div>
+      <div class="inline-form">
+        <input type="text" id="newClassId" placeholder="Class ID (e.g., II-CSE-B)" />
+        <input type="text" id="newClassName" placeholder="Full Name (e.g., II Year CSE - Section B)" />
+        <input type="text" id="newClassAdvisor" placeholder="Class Advisor Name" />
+        <button class="btn btn-dark" onclick="addClass()">+ Add Class</button>
+      </div>
+
+      <hr />
+      <h3>2. Faculty Members</h3>
+      <div id="facultyList" class="chip-container"></div>
+      <div class="inline-form">
+        <input type="text" id="newFacId" placeholder="ID (e.g., F09)" />
+        <input type="text" id="newFacName" placeholder="Faculty Name (e.g., Dr. K. Suresh)" />
+        <input type="text" id="newFacShort" placeholder="Initials (e.g., KS)" />
+        <button class="btn btn-dark" onclick="addFaculty()">+ Add Faculty</button>
+      </div>
+
+      <hr />
+      <h3>3. Laboratories</h3>
+      <div id="labsList" class="chip-container"></div>
+      <div class="inline-form">
+        <input type="text" id="newLabId" placeholder="Lab ID (e.g., LAB4)" />
+        <input type="text" id="newLabName" placeholder="Lab Name & Room No." />
+        <button class="btn btn-dark" onclick="addLab()">+ Add Lab</button>
+      </div>
+
+      <hr />
+      <h3>4. Course / Subject Allocation</h3>
+      <div class="inline-form">
+        <select id="subClass"></select>
+        <input type="text" id="subCode" placeholder="Code (e.g., CS3491)" />
+        <input type="text" id="subName" placeholder="Subject Title" />
+        <select id="subType">
+          <option value="Theory">Theory (1 hr/slot)</option>
+          <option value="Lab">Lab (3 continuous hrs)</option>
+          <option value="Activity">Activity / Placement / NM</option>
+        </select>
+        <input type="number" id="subHours" value="4" min="1" max="9" placeholder="Hrs/Wk" />
+        <select id="subFaculty"></select>
+        <select id="subLab"></select>
+        <button class="btn btn-dark" onclick="addSubject()">+ Add Subject</button>
+      </div>
+
+      <div class="table-responsive" style="margin-top: 14px;">
+        <table class="legend-table" id="subjectsEditorTable">
+          <thead>
+            <tr>
+              <th>Class</th>
+              <th>Code</th>
+              <th>Subject Name</th>
+              <th>Type</th>
+              <th>Hrs/Wk</th>
+              <th>Faculty</th>
+              <th>Lab</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const INITIAL_DATA = {{ data | tojson }};
+  </script>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
